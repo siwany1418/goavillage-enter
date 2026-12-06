@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://goavillage-enter-three.vercel.app/sitemap.xml
+Sitemap: https://goa-village-site-enter-three.vercel.app/sitemap.xml
