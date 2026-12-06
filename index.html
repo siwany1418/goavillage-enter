@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>고아산 빌리지 – 마을로 들어가기</title>
+<meta name="description" content="고아산 빌리지에서 친구들과 함께 집을 짓고, 낚시와 채광을 즐기는 3D 온라인 마을 게임입니다. 설치 없이 브라우저와 모바일에서 플레이하세요.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://goavillage-enter-three.vercel.app/">
+<meta name="theme-color" content="#2f6b3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A1%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="고아산 빌리지">
+<meta property="og:title" content="고아산 빌리지 – 친구와 함께 만드는 3D 온라인 마을">
+<meta property="og:description" content="집 짓고, 낚시하고, 친구와 채팅하는 3D 온라인 마을. 설치 없이 바로 플레이!">
+<meta property="og:url" content="https://goavillage-enter-three.vercel.app/">
+<!-- 구글 서치콘솔 인증 메타태그가 있으면 아래에 붙여넣기 -->
+<!-- <meta name="google-site-verification" content="여기에코드"> -->
+<!-- 네이버 서치어드바이저 인증 메타태그가 있으면 아래에 붙여넣기 -->
+<!-- <meta name="naver-site-verification" content="여기에코드"> -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"고아산 빌리지","url":"https://goavillage-enter-three.vercel.app/","inLanguage":"ko"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f3f7ee; --ink:#1f3a28; --muted:#55705e; --line:#cfdcc8; --accent:#2f6b3a; --accent-ink:#ffffff; --coin:#f2b632;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101a14; --ink:#e4efe3; --muted:#9db5a2; --line:#27392d; --accent:#6fc27f; --accent-ink:#0e1a12; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101a14; --ink:#e4efe3; --muted:#9db5a2; --line:#27392d; --accent:#6fc27f; --accent-ink:#0e1a12; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7}
+h1,h2,.display{font-family:"Jua","Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-weight:400}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;overflow:hidden;background:linear-gradient(#8fd0f0 0%,#cdeefb 55%,#f6f1d4 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:#17331f}
+.scene{position:absolute;inset:0;pointer-events:none}
+.sun{position:absolute;left:50%;top:46%;width:clamp(90px,16vw,160px);aspect-ratio:1;margin-left:calc(clamp(90px,16vw,160px)/-2);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff7c4,#ffd95e 60%,#ffc23a);box-shadow:0 0 80px 30px rgba(255,226,120,.55);animation:rise 2.6s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes rise{from{transform:translateY(60vh)}to{transform:translateY(0)}}
+.cloud{position:absolute;height:clamp(26px,4vw,44px);width:clamp(90px,14vw,170px);background:#fff;border-radius:99px;opacity:.9;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:45%;aspect-ratio:1;left:14%;top:-45%}
+.cloud::after{width:55%;aspect-ratio:1;left:42%;top:-60%}
+.c1{top:14%;animation-duration:70s;animation-delay:-20s}
+.c2{top:26%;animation-duration:95s;animation-delay:-60s;transform:scale(.7)}
+.c3{top:8%;animation-duration:120s;animation-delay:-90s;transform:scale(1.2)}
+@keyframes drift{from{left:-25%}to{left:110%}}
+.bird{position:absolute;width:26px;height:10px;animation:fly linear infinite}
+.bird svg{width:100%;height:100%;overflow:visible}
+.bird path{fill:none;stroke:#2b4a35;stroke-width:2;stroke-linecap:round;animation:flap .5s ease-in-out infinite alternate;transform-origin:center}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.6)}}
+.b1{top:22%;animation-duration:26s;animation-delay:-4s}
+.b2{top:30%;animation-duration:34s;animation-delay:-16s;transform:scale(.8)}
+.b3{top:18%;animation-duration:30s;animation-delay:-24s;transform:scale(.65)}
+@keyframes fly{from{left:-6%;margin-top:0}50%{margin-top:-24px}to{left:106%;margin-top:10px}}
+.layer{position:absolute;left:0;width:100%;bottom:0}
+.layer svg{display:block;width:100%;height:auto}
+.l-far{bottom:20%;animation:sway 14s ease-in-out infinite alternate}
+.l-mid{bottom:12%;animation:sway 11s ease-in-out infinite alternate-reverse}
+.l-near{bottom:5%}
+@keyframes sway{from{transform:translateX(-1.5%)}to{transform:translateX(1.5%)}}
+.sea{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(#3b9bc9,#1f6f9c);overflow:hidden}
+.wave{position:absolute;left:-10%;width:120%;height:18px;border-radius:50%;background:rgba(255,255,255,.35);animation:bob 4s ease-in-out infinite alternate}
+.w1{top:18%}.w2{top:46%;animation-delay:-1.5s;opacity:.8}.w3{top:74%;animation-delay:-3s;opacity:.6}
+@keyframes bob{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+
+.hero-copy{position:relative;z-index:2;margin-top:clamp(56px,13vh,140px);padding:0 24px;max-width:720px}
+.hero h1{font-size:clamp(46px,10vw,92px);line-height:1.08;margin:0;color:#173a22;text-shadow:0 3px 0 rgba(255,255,255,.6)}
+.hero h1 span{display:inline-block;opacity:0;animation:pop .6s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.8)}to{opacity:1;transform:none}}
+.tagline{margin:14px 0 26px;font-size:clamp(16px,2.6vw,21px);color:#24472f;opacity:0;animation:fadein .8s ease 1.3s forwards}
+@keyframes fadein{to{opacity:1}}
+.cta{position:relative;display:inline-flex;align-items:center;gap:10px;padding:16px 34px;border-radius:999px;background:#2f6b3a;color:#fff;text-decoration:none;font-family:"Jua","Noto Sans KR",sans-serif;font-size:22px;box-shadow:0 6px 0 #1d4727,0 14px 30px rgba(20,60,30,.35);transition:transform .15s,box-shadow .15s;opacity:0;animation:fadein .6s ease 1.7s forwards,pulse 2.4s ease-in-out 2.4s infinite}
+.cta:hover{transform:translateY(3px);box-shadow:0 3px 0 #1d4727,0 8px 20px rgba(20,60,30,.35)}
+.cta:active{transform:translateY(6px);box-shadow:0 0 0 #1d4727}
+.cta:focus-visible,.link:focus-visible{outline:3px solid #ffd95e;outline-offset:4px}
+@keyframes pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.15)}}
+.coin{position:absolute;right:-6px;top:-14px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2a8,var(--coin));border:2px solid #c98f10;animation:spin 2.2s linear infinite}
+@keyframes spin{0%{transform:scaleX(1)}50%{transform:scaleX(.15)}100%{transform:scaleX(1)}}
+.note{margin-top:16px;font-size:14px;color:#2d5238;opacity:0;animation:fadein .8s ease 2.1s forwards}
+
+/* CONTENT */
+main{max-width:860px;margin:0 auto;padding:72px 24px 24px}
+h2{font-size:clamp(28px,5vw,40px);margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 36px;max-width:56ch}
+.acts{list-style:none;margin:0;padding:0}
+.acts li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.acts li:last-child{border-bottom:1px solid var(--line)}
+.ic{font-size:36px;line-height:1;text-align:center;transition:transform .25s}
+.acts li:hover .ic{transform:rotate(-12deg) scale(1.15)}
+.acts h3{margin:0 0 2px;font-size:20px}
+.acts p{margin:0;color:var(--muted)}
+.keys{margin:64px 0 0}
+.keywrap{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px}
+.k{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:15px}
+kbd{display:inline-block;min-width:34px;padding:3px 9px;border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;background:color-mix(in srgb,var(--bg) 70%,var(--line));color:var(--ink);font:600 14px/1.4 inherit;text-align:center;transition:transform .1s}
+.k:hover kbd{transform:translateY(2px);border-bottom-width:1px}
+.final{margin:80px 0 0;padding:44px 28px;border-radius:28px;background:var(--accent);color:var(--accent-ink);text-align:center}
+.final h2{margin-bottom:6px}
+.final p{margin:0 0 22px;opacity:.9}
+.link{display:inline-block;padding:14px 30px;border-radius:999px;background:var(--accent-ink);color:var(--accent);text-decoration:none;font-family:"Jua","Noto Sans KR",sans-serif;font-size:20px;transition:transform .15s}
+.link:hover{transform:scale(1.05)}
+footer{max-width:860px;margin:0 auto;padding:28px 24px 48px;color:var(--muted);font-size:13px;text-align:center}
+footer a{color:inherit}
+
+@media (max-width:520px){.acts li{grid-template-columns:48px 1fr;gap:14px}.ic{font-size:30px}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+  .hero h1 span,.tagline,.cta,.note{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+    <div class="bird b1"><svg viewBox="0 0 26 10"><path d="M1 8 Q7 0 13 6 Q19 0 25 8"/></svg></div>
+    <div class="bird b2"><svg viewBox="0 0 26 10"><path d="M1 8 Q7 0 13 6 Q19 0 25 8"/></svg></div>
+    <div class="bird b3"><svg viewBox="0 0 26 10"><path d="M1 8 Q7 0 13 6 Q19 0 25 8"/></svg></div>
+    <div class="layer l-far"><svg viewBox="0 0 1200 240" preserveAspectRatio="none"><path fill="#9cc7b0" d="M-20 240 L-20 150 L140 60 L260 130 L400 30 L560 140 L700 70 L860 150 L1000 50 L1220 160 L1220 240Z"/></svg></div>
+    <div class="layer l-mid"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path fill="#6fae85" d="M-20 200 L-20 120 L120 70 L260 120 L420 50 L580 125 L760 60 L920 125 L1080 80 L1220 130 L1220 200Z"/></svg></div>
+    <div class="layer l-near"><svg viewBox="0 0 1200 170" preserveAspectRatio="none"><path fill="#3f8a57" d="M-20 170 L-20 110 Q60 70 140 110 T300 100 T460 110 T620 95 T780 110 T940 100 T1100 112 T1220 100 L1220 170Z"/>
+      <g fill="#2a6a3f"><path d="M80 120 L100 60 L120 120Z"/><path d="M150 125 L175 50 L200 125Z"/><path d="M330 118 L350 62 L370 118Z"/><path d="M700 118 L725 48 L750 118Z"/><path d="M780 120 L798 66 L816 120Z"/><path d="M1000 118 L1022 56 L1044 118Z"/><path d="M1090 122 L1108 70 L1126 122Z"/></g>
+      <g><rect x="520" y="82" width="46" height="38" fill="#e9c98f"/><path d="M510 84 L543 54 L576 84Z" fill="#c4553b"/><rect x="536" y="98" width="14" height="22" fill="#7a4a2a"/></g></svg></div>
+    <div class="sea"><div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div></div>
+  </div>
+
+  <div class="hero-copy">
+    <h1 aria-label="고아산 빌리지"><span style="animation-delay:.6s">고</span><span style="animation-delay:.72s">아</span><span style="animation-delay:.84s">산</span> <span style="animation-delay:1s">빌</span><span style="animation-delay:1.12s">리</span><span style="animation-delay:1.24s">지</span></h1>
+    <p class="tagline">친구와 함께 만드는 3D 온라인 마을</p>
+    <a class="cta" href="https://goa-village-site-1.vercel.app/" target="_blank" rel="noopener">마을 입장하기<span class="coin" aria-hidden="true"></span></a>
+    <div class="note">설치 없이 브라우저·모바일에서 바로 플레이</div>
+  </div>
+</header>
+
+<main>
+  <h2>숲과 바다, 산과 계곡이 있는 마을</h2>
+  <p class="lead">캐릭터를 꾸미고 들어가서 일하고, 집을 짓고, 친구들과 이야기하며 마을을 키워 보세요.</p>
+
+  <ul class="acts">
+    <li><div class="ic" aria-hidden="true">🎣</div><div><h3>낚시·벌목·채광·농사</h3><p>직업을 골라 일하고 코인을 모아요. 가방에 담은 물건은 마을에서 쓸 수 있어요.</p></div></li>
+    <li><div class="ic" aria-hidden="true">🏠</div><div><h3>마인크래프트처럼 집 짓기</h3><p>블록을 쌓아 나만의 집을 만들어요. 다시 접속해도 집이 그대로 남아 있어요.</p></div></li>
+    <li><div class="ic" aria-hidden="true">💬</div><div><h3>친구와 채팅·이모트</h3><p>같은 마을에 있는 친구들과 대화하고, 이모트로 인사해요.</p></div></li>
+    <li><div class="ic" aria-hidden="true">🧑‍🌾</div><div><h3>캐릭터 꾸미기</h3><p>머리 모양, 옷, 모자, 안경, 배낭, 키까지 골라서 입장해요.</p></div></li>
+    <li><div class="ic" aria-hidden="true">🔑</div><div><h3>아이디로 이어하기</h3><p>같은 아이디와 비밀번호로 다시 로그인하면 코인, 가방, 집이 이어져요.</p></div></li>
+  </ul>
+
+  <section class="keys" aria-labelledby="keys-h">
+    <h2 id="keys-h">조작법</h2>
+    <div class="keywrap">
+      <span class="k"><kbd>W A S D</kbd>이동</span>
+      <span class="k"><kbd>Shift</kbd>달리기</span>
+      <span class="k"><kbd>Space</kbd>점프</span>
+      <span class="k"><kbd>E</kbd>상호작용</span>
+      <span class="k"><kbd>B</kbd>건축</span>
+      <span class="k"><kbd>V</kbd>시점 변경</span>
+      <span class="k"><kbd>Enter</kbd>채팅</span>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>마을이 기다리고 있어요</h2>
+    <p>게스트로 둘러보거나, 아이디를 만들어 이어서 플레이할 수 있어요.</p>
+    <a class="link" href="https://goa-village-site-1.vercel.app/" target="_blank" rel="noopener">지금 입장하기</a>
+  </section>
+</main>
+
+<footer>고아산 빌리지 · <a href="https://goa-village-site-1.vercel.app/" target="_blank" rel="noopener">goa-village-site-1.vercel.app</a></footer>
+
+</body>
+</html>
