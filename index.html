@@ -7,7 +7,7 @@
 <meta name="description" content="고아산 빌리지에서 친구들과 함께 집을 짓고, 낚시와 채광을 즐기는 3D 온라인 마을 게임입니다. 설치 없이 브라우저와 모바일에서 플레이하세요.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://goa-village-site-enter-three.vercel.app/">
-<meta name="theme-color" content="#5aa83c">
+<meta name="theme-color" content="#2f6b3a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A1%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -25,142 +25,186 @@
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
- --paper:#fbfaf0;--ink:#1c2b1a;--muted:#546650;--sky:#9fd8f5;--grass:#5aa83c;--dirt:#8a5a34;--stone:#e3e8dc;--sun:#ffd23f;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#182016;--ink:#e9f1e2;--muted:#a3b69d;--sky:#2b4a63;--stone:#26311f;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#182016;--ink:#e9f1e2;--muted:#a3b69d;--sky:#2b4a63;--stone:#26311f;color-scheme:dark}
-html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+ --bg:#f3f7ee;--ink:#1f3a28;--muted:#55705e;--line:#cfdcc8;--accent:#2f6b3a;--on:#fff;--card:#e6efdc;--coin:#f2b632;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a14;--ink:#e4efe3;--muted:#9db5a2;--line:#27392d;--accent:#6fc27f;--on:#0e1a12;--card:#1a2a1f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a14;--ink:#e4efe3;--muted:#9db5a2;--line:#27392d;--accent:#6fc27f;--on:#0e1a12;--card:#1a2a1f;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:30}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 h1,h2,h3,.jua{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400}
 a{color:inherit}
-:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
-.btn{display:inline-block;padding:14px 30px;background:var(--grass);color:#fff;border:4px solid #1c2b1a;font-family:"Jua","Noto Sans KR",sans-serif;font-size:22px;text-decoration:none;line-height:1.3;
- box-shadow:inset -4px -6px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.28),0 6px 0 #1c2b1a;transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translateY(3px);box-shadow:inset -4px -6px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.28),0 3px 0 #1c2b1a}
-.btn:active{transform:translateY(6px);box-shadow:inset -4px -6px 0 rgba(0,0,0,.25),0 0 0 #1c2b1a}
-.btn.sm{padding:6px 16px;font-size:17px;border-width:3px;box-shadow:inset -3px -4px 0 rgba(0,0,0,.25),0 4px 0 #1c2b1a}
+:focus-visible{outline:3px solid #ffd95e;outline-offset:3px}
+
+/* 끌 수 있는 것들 */
+.drag{position:relative;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;will-change:transform}
+.drag.held{cursor:grabbing;filter:drop-shadow(0 16px 12px rgba(0,0,0,.28))}
+body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
 
 /* NAV */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:4px solid var(--ink)}
-.nav-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 20px}
-.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:"Jua",sans-serif;font-size:22px;white-space:nowrap}
-.logo i{width:22px;height:22px;background:var(--grass);border:3px solid var(--ink);box-shadow:inset 0 -8px 0 var(--dirt)}
-.menu{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 20px}
+.logo{text-decoration:none;font-family:"Jua",sans-serif;font-size:22px;white-space:nowrap}
+.menu{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .menu::-webkit-scrollbar{display:none}
-.menu a{padding:6px 12px;text-decoration:none;font-weight:500;white-space:nowrap;border:3px solid transparent}
-.menu a:hover{border-color:var(--ink);background:var(--stone)}
-.nav .btn{flex:none}
-@media (max-width:760px){.nav-in{flex-wrap:wrap;gap:6px 12px}.menu{order:3;width:100%;margin:0}.nav .btn{margin-left:auto}}
+.menu a{padding:6px 12px;border-radius:99px;text-decoration:none;white-space:nowrap;transition:background .2s}
+.menu a:hover{background:var(--card)}
+.go{flex:none;padding:7px 18px;border-radius:99px;background:var(--accent);color:var(--on);text-decoration:none;font-family:"Jua",sans-serif;font-size:17px}
+@media (max-width:760px){.nav-in{flex-wrap:wrap;gap:4px 12px}.menu{order:3;width:100%;margin:0}.go{margin-left:auto}}
 
 /* HERO */
-.hero{position:relative;overflow:hidden;min-height:calc(100svh - 70px);background:linear-gradient(var(--sky),color-mix(in srgb,var(--sky) 55%,#fff));display:flex;flex-direction:column;align-items:center;text-align:center;color:#1c2b1a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{color:#f1f7ea}}
-.sun{position:absolute;right:12%;top:12%;width:clamp(48px,9vw,84px);aspect-ratio:1;background:var(--sun);box-shadow:0 0 0 8px rgba(255,210,63,.35),0 0 0 18px rgba(255,210,63,.18);animation:sunup 1.6s steps(10) both}
-@keyframes sunup{from{transform:translateY(120px)}to{transform:none}}
-.cl{position:absolute;height:22px;width:92px;background:#fff;box-shadow:24px -16px 0 #fff,52px -8px 0 #fff;opacity:.92;animation:drift linear infinite}
-.cl:nth-of-type(1){top:20%;animation-duration:80s;animation-delay:-30s}
-.cl:nth-of-type(2){top:34%;animation-duration:110s;animation-delay:-70s;transform:scale(.75)}
-.cl:nth-of-type(3){top:12%;animation-duration:140s;animation-delay:-10s;transform:scale(1.2)}
-@keyframes drift{from{left:-20%}to{left:105%}}
-.hero-copy{position:relative;z-index:2;padding:clamp(28px,7vh,64px) 22px 0;max-width:720px}
-.hero h1{margin:0;font-size:clamp(46px,11vw,96px);line-height:1.05;color:#fff;text-shadow:0 4px 0 #1c2b1a,4px 4px 0 #1c2b1a,-4px 4px 0 #1c2b1a,0 -3px 0 #1c2b1a,4px 0 0 #1c2b1a,-4px 0 0 #1c2b1a}
-.hero p{margin:18px 0 24px;font-size:clamp(16px,2.6vw,20px);font-weight:500;text-shadow:0 1px 0 rgba(255,255,255,.5)}
-.hero small{display:block;margin-top:18px;font-size:14px}
-.stage{flex:1;display:flex;align-items:flex-end;justify-content:center;position:relative;z-index:1;padding-top:20px}
-.house{--s:clamp(20px,5.4vw,40px);display:grid;grid-template-columns:repeat(9,var(--s))}
-.b{width:var(--s);height:var(--s);opacity:0;box-shadow:inset -3px -3px 0 rgba(0,0,0,.2),inset 3px 3px 0 rgba(255,255,255,.22);animation:drop .5s cubic-bezier(.3,1.4,.5,1) both}
-.b.e{visibility:hidden;animation:none}
-.b.r{background:#c4453b}.b.w{background:#c9985a}.b.g{background:#8fd3f4}.b.d{background:#5e3b21}
-@keyframes drop{from{transform:translateY(-140px);opacity:0}to{transform:none;opacity:1}}
-.ground{position:relative;z-index:2;width:100%;height:72px;background:linear-gradient(var(--grass) 0 26px,#3d7a28 26px 30px,var(--dirt) 30px);
- box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
-.ground::after{content:"";position:absolute;inset:30px 0 0;background:repeating-linear-gradient(90deg,transparent 0 40px,rgba(0,0,0,.14) 40px 56px,transparent 56px 120px)}
+.hero{position:relative;min-height:calc(100svh - 56px);overflow:hidden;background:linear-gradient(#8fd0f0 0%,#cdeefb 55%,#f6f1d4 100%);display:flex;flex-direction:column;align-items:center;text-align:center;color:#17331f;perspective:1000px}
+.scene{position:absolute;inset:0;pointer-events:none}
+.scene .drag{pointer-events:auto}
+.sun{position:absolute;left:68%;top:12%;width:clamp(70px,13vw,130px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff7c4,#ffd95e 60%,#ffc23a);box-shadow:0 0 70px 26px rgba(255,226,120,.55);animation:rise 2.4s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes rise{from{translate:0 60vh}to{translate:0 0}}
+.cloud{position:absolute;height:clamp(26px,4vw,44px);width:clamp(90px,14vw,170px);background:#fff;border-radius:99px;opacity:.92;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:45%;aspect-ratio:1;left:14%;top:-45%}
+.cloud::after{width:55%;aspect-ratio:1;left:42%;top:-60%}
+.c1{top:14%;animation-duration:70s;animation-delay:-20s}.c2{top:27%;animation-duration:95s;animation-delay:-60s;scale:.7}.c3{top:7%;animation-duration:120s;animation-delay:-90s;scale:1.2}
+@keyframes drift{from{left:-25%}to{left:110%}}
+.bird{position:absolute;width:26px;height:10px;animation:fly linear infinite}
+.bird svg{width:100%;height:100%;overflow:visible}
+.bird path{fill:none;stroke:#2b4a35;stroke-width:2;stroke-linecap:round;transform-origin:center;animation:flap .45s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(-.6)}}
+.b1{top:22%;animation-duration:26s;animation-delay:-4s}.b2{top:31%;animation-duration:34s;animation-delay:-16s;scale:.8}.b3{top:18%;animation-duration:30s;animation-delay:-24s;scale:.65}
+@keyframes fly{from{left:-6%;margin-top:0}50%{margin-top:-26px}to{left:106%;margin-top:10px}}
+.layer{position:absolute;left:-3%;width:106%;bottom:0;transition:transform .25s ease-out}
+.layer svg{display:block;width:100%;height:auto}
+.l-far{bottom:21%;transform:translate(calc(var(--px,0)*-8px),calc(var(--py,0)*-3px));animation:sway 14s ease-in-out infinite alternate}
+.l-mid{bottom:13%;transform:translate(calc(var(--px,0)*-18px),calc(var(--py,0)*-6px));animation:sway 11s ease-in-out infinite alternate-reverse}
+.l-near{bottom:5%;transform:translate(calc(var(--px,0)*-32px),calc(var(--py,0)*-9px))}
+@keyframes sway{from{translate:-1.2% 0}to{translate:1.2% 0}}
+.sea{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(#3b9bc9,#1f6f9c);overflow:hidden}
+.wave{position:absolute;left:-10%;width:120%;height:18px;border-radius:50%;background:rgba(255,255,255,.35);animation:bob 4s ease-in-out infinite alternate}
+.w1{top:16%}.w2{top:44%;animation-delay:-1.5s;opacity:.8}.w3{top:72%;animation-delay:-3s;opacity:.6}
+@keyframes bob{from{translate:-3% 0}to{translate:3% 0}}
+.boat{position:absolute;bottom:9%;font-size:30px;animation:sail 38s linear infinite}
+.boat span{display:block;animation:rock 2.4s ease-in-out infinite alternate}
+@keyframes sail{from{left:-8%}to{left:108%}}
+@keyframes rock{from{rotate:-7deg;translate:0 0}to{rotate:7deg;translate:0 4px}}
 
-/* SECTIONS */
-section{max-width:860px;margin:0 auto;padding:72px 22px 0}
-h2{font-size:clamp(28px,5vw,40px);line-height:1.25;margin:0 0 10px}
-.lead{color:var(--muted);margin:0 0 28px;max-width:58ch}
+.hero-copy{position:relative;z-index:2;margin-top:clamp(40px,10vh,110px);padding:0 22px;max-width:740px;pointer-events:none}
+.hero-copy .drag,.hero-copy a{pointer-events:auto}
+.t3d{transform:rotateY(calc(var(--px,0)*7deg)) rotateX(calc(var(--py,0)*-5deg));transition:transform .2s ease-out;transform-style:preserve-3d}
+.hero h1{margin:0;font-size:clamp(46px,10vw,92px);line-height:1.1;color:#fff;text-shadow:0 1px 0 #2f6b3a,0 2px 0 #2f6b3a,0 3px 0 #2a6034,0 4px 0 #265a30,0 5px 0 #214f2a,0 6px 0 #1d4725,0 12px 14px rgba(20,60,30,.4)}
+.hero h1 .l{display:inline-block;opacity:0;animation:pop .6s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes pop{from{translate:0 30px;scale:.7;opacity:0}to{translate:0 0;scale:1;opacity:1}}
+.tag{margin:12px 0 24px;font-size:clamp(16px,2.6vw,21px);color:#24472f;opacity:0;animation:fadein .8s ease 1.3s forwards}
+@keyframes fadein{to{opacity:1}}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:16px 34px;border-radius:999px;background:#2f6b3a;color:#fff;text-decoration:none;font-family:"Jua",sans-serif;font-size:22px;box-shadow:0 6px 0 #1d4727,0 14px 30px rgba(20,60,30,.35);opacity:0;animation:fadein .6s ease 1.7s forwards}
+.cta:hover{filter:brightness(1.1)}
+.coin{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2a8,var(--coin));border:2px solid #c98f10;animation:spin 2.2s linear infinite}
+@keyframes spin{50%{transform:scaleX(.15)}}
+.note{margin-top:14px;font-size:14px;color:#2d5238;opacity:0;animation:fadein .8s ease 2.1s forwards}
+
+/* 3D 블록 */
+.cubebox{position:absolute;width:52px;height:52px;perspective:420px;z-index:3;animation:cdrop .9s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes cdrop{from{translate:0 -70vh;opacity:0}to{translate:0 0;opacity:1}}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:cspin var(--d,14s) linear infinite}
+@keyframes cspin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(340deg) rotateY(360deg)}}
+.cube i{position:absolute;inset:0;background:var(--c);box-shadow:inset 0 0 0 3px rgba(0,0,0,.18),inset -6px -6px 0 rgba(0,0,0,.14),inset 5px 5px 0 rgba(255,255,255,.22);backface-visibility:hidden}
+.cube i:nth-child(1){transform:translateZ(26px)}.cube i:nth-child(2){transform:rotateY(90deg) translateZ(26px);filter:brightness(.85)}
+.cube i:nth-child(3){transform:rotateY(180deg) translateZ(26px);filter:brightness(.7)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(26px);filter:brightness(.9)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(26px);filter:brightness(1.2)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(26px);filter:brightness(.6)}
+
+/* 본문 */
+section{position:relative;max-width:860px;margin:0 auto;padding:72px 22px 34px}
+section::after{content:"";position:absolute;left:22px;right:22px;bottom:0;height:12px;border-radius:12px 12px 0 0;background:var(--accent);opacity:.3}
+h2{font-size:clamp(28px,5vw,40px);margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 30px;max-width:58ch}
 .about p{margin:0 0 14px;max-width:62ch}
+.acts{list-style:none;margin:0;padding:0;perspective:800px}
+.acts li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px;margin-bottom:12px;background:var(--card);border-radius:18px}
+.ic{font-size:36px;line-height:1;text-align:center;transition:transform .7s}
+.acts li:hover .ic{transform:rotateY(360deg) scale(1.15)}
+.acts h3{margin:0 0 2px;font-size:20px}.acts p{margin:0;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
-.chips li{padding:6px 14px;background:var(--stone);border:3px solid var(--ink);font-weight:500;transition:transform .12s}
-.chips li:hover{transform:translateY(-3px) rotate(-1.5deg)}
-details{border:4px solid var(--ink);background:var(--stone);margin-bottom:12px}
-summary{cursor:pointer;list-style:none;padding:14px 18px;font-family:"Jua",sans-serif;font-size:19px;display:flex;gap:12px;align-items:center}
+.chips li{padding:7px 16px;border-radius:99px;background:var(--card);font-weight:500}
+.keywrap{display:flex;flex-wrap:wrap;gap:12px 22px}
+.k{display:inline-flex;align-items:center;gap:8px;color:var(--muted);padding:4px}
+kbd{min-width:36px;padding:3px 10px;border:1px solid var(--line);border-bottom-width:4px;border-radius:9px;background:var(--card);color:var(--ink);font:600 14px/1.4 inherit;text-align:center}
+details{background:var(--card);border-radius:16px;margin-bottom:10px}
+summary{cursor:inherit;list-style:none;padding:14px 18px;font-family:"Jua",sans-serif;font-size:19px;display:flex;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";margin-left:auto;width:28px;height:28px;display:grid;place-items:center;background:var(--grass);color:#fff;border:3px solid var(--ink)}
-details[open] summary::after{content:"−"}
-details[open]{background:var(--paper)}
-details p{margin:0;padding:0 18px 16px 18px;color:var(--muted)}
-.em{font-size:26px}
-.keywrap{display:flex;flex-wrap:wrap;gap:12px 24px}
-.k{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
-kbd{min-width:36px;padding:3px 10px;background:var(--stone);color:var(--ink);border:3px solid var(--ink);border-bottom-width:6px;font:700 14px/1.4 inherit;text-align:center;transition:transform .1s,border-bottom-width .1s}
-.k:hover kbd{transform:translateY(3px);border-bottom-width:3px}
-.final{margin-top:80px;padding:44px 24px;max-width:none;background:var(--grass);border-block:4px solid var(--ink);text-align:center;color:#fff}
-.final h2{text-shadow:0 3px 0 #1c2b1a}
-.final p{margin:0 0 22px;font-weight:500}
-.final .btn{background:var(--sun);color:#1c2b1a}
-footer{max-width:860px;margin:0 auto;padding:26px 22px 44px;color:var(--muted);font-size:13px;text-align:center}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.b{opacity:1}}
+summary::after{content:"+";margin-left:auto;font-size:24px;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 18px 16px;color:var(--muted)}
+.final{max-width:none;margin-top:60px;padding:50px 24px 40px;background:var(--accent);color:var(--on);text-align:center}
+.final::after{display:none}
+.final p{margin:0 0 22px}
+.final .link{display:inline-block;padding:14px 30px;border-radius:999px;background:var(--on);color:var(--accent);text-decoration:none;font-family:"Jua",sans-serif;font-size:20px}
+footer{max-width:860px;margin:0 auto;padding:26px 22px calc(80px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:13px;text-align:center}
+
+/* 도구 */
+.tools{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:8px}
+.tools button{font:500 15px "Noto Sans KR",sans-serif;padding:9px 16px;border:0;border-radius:99px;background:var(--accent);color:var(--on);box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.l,.tag,.cta,.note{opacity:1}}
 </style>
 </head>
 <body>
 
-<nav class="nav" aria-label="주요 메뉴">
-  <div class="nav-in">
-    <a class="logo" href="#top"><i aria-hidden="true"></i>고아산 빌리지</a>
-    <div class="menu">
-      <a href="#about">소개</a><a href="#play">할 수 있는 일</a><a href="#style">캐릭터</a><a href="#keys">조작법</a><a href="#faq">자주 묻는 질문</a>
-    </div>
-    <a class="btn sm" href="https://goa-village-site-1.vercel.app/" target="_blank" rel="noopener">입장</a>
-  </div>
-</nav>
+<nav class="nav" aria-label="주요 메뉴"><div class="nav-in">
+  <a class="logo" href="#top">🏡 고아산 빌리지</a>
+  <div class="menu"><a href="#about">소개</a><a href="#play">할 수 있는 일</a><a href="#style">캐릭터</a><a href="#keys">조작법</a><a href="#faq">자주 묻는 질문</a></div>
+  <a class="go" href="https://goa-village-site-1.vercel.app/" target="_blank" rel="noopener">입장</a>
+</div></nav>
 
-<header class="hero" id="top">
-  <div class="sun" aria-hidden="true"></div>
-  <div class="cl" aria-hidden="true"></div><div class="cl" aria-hidden="true"></div><div class="cl" aria-hidden="true"></div>
-  <div class="hero-copy">
-    <h1>고아산 빌리지</h1>
-    <p>친구와 함께 만드는 3D 온라인 마을. 숲과 바다, 산과 계곡에서 집을 짓고 일하고 이야기해요.</p>
-    <a class="btn" href="https://goa-village-site-1.vercel.app/" target="_blank" rel="noopener">마을 입장하기</a>
-    <small>설치 없이 브라우저·모바일에서 바로 플레이</small>
+<header class="hero" id="top" data-stage data-floor="86">
+  <div class="scene" aria-hidden="true">
+    <div class="sun drag"></div>
+    <div class="cloud c1 drag"></div><div class="cloud c2 drag"></div><div class="cloud c3 drag"></div>
+    <div class="bird b1"><svg viewBox="0 0 26 10"><path d="M1 8 Q7 0 13 6 Q19 0 25 8"/></svg></div>
+    <div class="bird b2"><svg viewBox="0 0 26 10"><path d="M1 8 Q7 0 13 6 Q19 0 25 8"/></svg></div>
+    <div class="bird b3"><svg viewBox="0 0 26 10"><path d="M1 8 Q7 0 13 6 Q19 0 25 8"/></svg></div>
+    <div class="layer l-far"><svg viewBox="0 0 1200 240" preserveAspectRatio="none"><path fill="#9cc7b0" d="M-20 240 L-20 150 L140 60 L260 130 L400 30 L560 140 L700 70 L860 150 L1000 50 L1220 160 L1220 240Z"/></svg></div>
+    <div class="layer l-mid"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path fill="#6fae85" d="M-20 200 L-20 120 L120 70 L260 120 L420 50 L580 125 L760 60 L920 125 L1080 80 L1220 130 L1220 200Z"/></svg></div>
+    <div class="layer l-near"><svg viewBox="0 0 1200 170" preserveAspectRatio="none"><path fill="#3f8a57" d="M-20 170 L-20 110 Q60 70 140 110 T300 100 T460 110 T620 95 T780 110 T940 100 T1100 112 T1220 100 L1220 170Z"/><g fill="#2a6a3f"><path d="M80 120 L100 60 L120 120Z"/><path d="M150 125 L175 50 L200 125Z"/><path d="M330 118 L350 62 L370 118Z"/><path d="M700 118 L725 48 L750 118Z"/><path d="M780 120 L798 66 L816 120Z"/><path d="M1000 118 L1022 56 L1044 118Z"/><path d="M1090 122 L1108 70 L1126 122Z"/></g><g><rect x="520" y="82" width="46" height="38" fill="#e9c98f"/><path d="M510 84 L543 54 L576 84Z" fill="#c4553b"/><rect x="536" y="98" width="14" height="22" fill="#7a4a2a"/></g></svg></div>
+    <div class="sea"><div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div></div>
+    <div class="boat"><span>⛵</span></div>
   </div>
-  <div class="stage"><div class="house" id="house" aria-hidden="true"></div></div>
-  <div class="ground" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <div class="t3d"><h1 aria-label="고아산 빌리지"><span class="l drag" style="animation-delay:.5s">고</span><span class="l drag" style="animation-delay:.62s">아</span><span class="l drag" style="animation-delay:.74s">산</span> <span class="l drag" style="animation-delay:.9s">빌</span><span class="l drag" style="animation-delay:1.02s">리</span><span class="l drag" style="animation-delay:1.14s">지</span></h1></div>
+    <p class="tag">친구와 함께 만드는 3D 온라인 마을</p>
+    <a class="cta drag" href="https://goa-village-site-1.vercel.app/" target="_blank" rel="noopener">마을 입장하기<span class="coin" aria-hidden="true"></span></a>
+    <div class="note">설치 없이 브라우저·모바일에서 바로 플레이<br>글자·구름·블록을 끌어서 던져 보세요!</div>
+  </div>
 </header>
 
 <main>
-<section class="about" id="about">
+<section class="about" id="about" data-stage>
   <h2>어떤 마을인가요?</h2>
   <p>고아산 빌리지는 숲·바다·산·계곡이 있는 3D 온라인 월드예요. 캐릭터를 꾸미고 들어가서 낚시, 벌목, 채광, 농사로 코인을 벌 수 있어요.</p>
   <p>마인크래프트처럼 블록으로 나만의 집을 짓고, 같은 마을에 있는 친구들과 채팅하며 마을을 함께 키워 가요.</p>
 </section>
 
-<section id="play">
+<section id="play" data-stage>
   <h2>마을에서 할 수 있는 일</h2>
-  <p class="lead">눌러서 자세한 내용을 확인해 보세요.</p>
-  <details open><summary><span class="em" aria-hidden="true">🎣</span>낚시·벌목·채광·농사</summary><p>직업을 골라 일하고 코인을 모아요. 가방에 담은 물건은 마을에서 쓸 수 있어요.</p></details>
-  <details><summary><span class="em" aria-hidden="true">🏠</span>집 짓기</summary><p>블록을 쌓아 나만의 집을 만들어요. 다시 접속해도 집이 그대로 남아 있어요.</p></details>
-  <details><summary><span class="em" aria-hidden="true">💬</span>채팅과 이모트</summary><p>같은 마을에 있는 친구들과 대화하고, 이모트로 인사해요.</p></details>
-  <details><summary><span class="em" aria-hidden="true">🔑</span>이어서 플레이</summary><p>같은 아이디와 비밀번호로 다시 로그인하면 코인, 가방, 집이 이어져요.</p></details>
+  <p class="lead">카드를 끌어서 위로 띄우거나 바닥에 내려놓을 수 있어요.</p>
+  <ul class="acts">
+    <li><div class="ic" aria-hidden="true">🎣</div><div><h3>낚시·벌목·채광·농사</h3><p>직업을 골라 일하고 코인을 모아요. 가방에 담은 물건은 마을에서 쓸 수 있어요.</p></div></li>
+    <li><div class="ic" aria-hidden="true">🏠</div><div><h3>마인크래프트처럼 집 짓기</h3><p>블록을 쌓아 나만의 집을 만들어요. 다시 접속해도 집이 그대로 남아 있어요.</p></div></li>
+    <li><div class="ic" aria-hidden="true">💬</div><div><h3>친구와 채팅·이모트</h3><p>같은 마을에 있는 친구들과 대화하고, 이모트로 인사해요.</p></div></li>
+    <li><div class="ic" aria-hidden="true">🔑</div><div><h3>아이디로 이어하기</h3><p>같은 아이디와 비밀번호로 다시 로그인하면 코인, 가방, 집이 이어져요.</p></div></li>
+  </ul>
 </section>
 
-<section id="style">
+<section id="style" data-stage>
   <h2>나만의 캐릭터</h2>
   <p class="lead">입장하기 전에 이렇게 꾸밀 수 있어요.</p>
   <ul class="chips"><li>머리 모양</li><li>머리색</li><li>상의</li><li>하의</li><li>모자</li><li>모자 색</li><li>소품</li><li>안경</li><li>배낭</li><li>키</li></ul>
+  <div style="height:90px"></div>
 </section>
 
-<section id="keys">
+<section id="keys" data-stage>
   <h2>조작법</h2>
   <p class="lead">컴퓨터에서는 키보드와 마우스로 움직여요.</p>
-  <div class="keywrap">
-    <span class="k"><kbd>W A S D</kbd>이동</span><span class="k"><kbd>Shift</kbd>달리기</span><span class="k"><kbd>Space</kbd>점프</span><span class="k"><kbd>E</kbd>상호작용</span><span class="k"><kbd>B</kbd>건축</span><span class="k"><kbd>V</kbd>시점 변경</span><span class="k"><kbd>Enter</kbd>채팅</span>
-  </div>
+  <div class="keywrap"><span class="k"><kbd>W A S D</kbd>이동</span><span class="k"><kbd>Shift</kbd>달리기</span><span class="k"><kbd>Space</kbd>점프</span><span class="k"><kbd>E</kbd>상호작용</span><span class="k"><kbd>B</kbd>건축</span><span class="k"><kbd>V</kbd>시점 변경</span><span class="k"><kbd>Enter</kbd>채팅</span></div>
+  <div style="height:90px"></div>
 </section>
 
-<section id="faq">
+<section id="faq" data-stage>
   <h2>자주 묻는 질문</h2>
   <details><summary>설치해야 하나요?</summary><p>아니요. 브라우저나 모바일에서 바로 플레이할 수 있어요.</p></details>
   <details><summary>친구와 같이 할 수 있나요?</summary><p>네. 같은 마을에 접속한 친구들과 채팅하고 이모트로 인사할 수 있어요.</p></details>
@@ -169,23 +213,118 @@ footer{max-width:860px;margin:0 auto;padding:26px 22px 44px;color:var(--muted);f
 </section>
 </main>
 
-<section class="final">
+<section class="final" data-stage>
   <h2>마을이 기다리고 있어요</h2>
   <p>게스트로 둘러보거나, 아이디를 만들어 이어서 플레이해 보세요.</p>
-  <a class="btn" href="https://goa-village-site-1.vercel.app/" target="_blank" rel="noopener">지금 입장하기</a>
+  <a class="link" href="https://goa-village-site-1.vercel.app/" target="_blank" rel="noopener">지금 입장하기</a>
+  <div style="height:70px"></div>
 </section>
 
 <footer>고아산 빌리지 · <a href="https://goa-village-site-1.vercel.app/" target="_blank" rel="noopener">goa-village-site-1.vercel.app</a></footer>
 
+<div class="tools"><button id="gbtn" aria-pressed="true">⬇ 중력 켜짐</button><button id="rbtn">↺ 제자리로</button></div>
+
 <script>
 (function(){
-  var map=["...rrr...","..rrrrr..",".rrrrrrr.","rrrrrrrrr",".wwwwwww.",".wgwdwgw.",".wwwdwww."];
-  var el=document.getElementById("house"),n=map.length,html="";
-  map.forEach(function(row,y){row.split("").forEach(function(c,x){
-    var d=((n-1-y)*0.32+x*0.04+0.5).toFixed(2);
-    html+=c==="."?'<i class="b e"></i>':'<i class="b '+c+'" style="animation-delay:'+d+'s"></i>';
-  });});
-  el.innerHTML=html;
+var hero=document.getElementById("top"),G=.8,gravity=true,z=100,moved=false,items=[],act=null,pend=null,raf=0,last=0,
+ reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* 3D 블록 만들기 */
+[["#5aa83c",9,36,12],["#8a5a34",84,44,17],["#8c9aa0",72,20,15],["#c9985a",20,56,19],["#f2b632",92,16,11]].forEach(function(s,i){
+  var b=document.createElement("div");b.className="cubebox drag";b.style.cssText="left:"+s[1]+"%;top:"+s[2]+"%;animation-delay:"+(1.2+i*.25)+"s";
+  b.innerHTML='<div class="cube" style="--c:'+s[0]+';--d:'+s[3]+'s"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+  hero.appendChild(b);
+});
+/* 거의 모든 것을 끌 수 있게 */
+document.querySelectorAll(".acts li,.chips li,.k,details,.final h2,.final .link,.about p,main h2,.lead").forEach(function(e){e.classList.add("drag")});
+document.querySelectorAll(".drag").forEach(function(el){
+  var st=el.closest("[data-stage]")||document.body;
+  var it={el:el,st:st,x:0,y:0,vx:0,vy:0,a:0,m:0};el.__it=it;items.push(it);
+});
+
+function bnd(it){
+  var r=it.el.getBoundingClientRect(),s=it.st.getBoundingClientRect(),w=it.el.offsetWidth,h=it.el.offsetHeight,
+  cx=r.left+r.width/2-it.x,cy=r.top+r.height/2-it.y,f=+(it.st.dataset.floor||14);
+  return{x0:s.left-(cx-w/2),x1:s.right-(cx+w/2),y0:s.top-(cy-h/2),y1:s.bottom-f-(cy+h/2)};
+}
+function ap(it){
+  it.el.style.transform=(it.m||it.x||it.y)?"translate3d("+it.x.toFixed(1)+"px,"+it.y.toFixed(1)+"px,0) rotate("+it.a.toFixed(1)+"deg)"+(it.m===1?" scale(1.06)":""):"";
+}
+function kick(){if(!raf){last=0;raf=requestAnimationFrame(loop)}}
+function loop(t){
+  raf=0;var dt=last?Math.min(2.5,(t-last)/16.7):1;last=t;var live=false;
+  items.forEach(function(it){
+    if(it.m===2){
+      var b=bnd(it),floor=false;
+      if(gravity)it.vy+=G*dt;else{it.vx*=.97;it.vy*=.97}
+      it.x+=it.vx*dt;it.y+=it.vy*dt;
+      if(it.x<b.x0){it.x=b.x0;it.vx*=-.5}else if(it.x>b.x1){it.x=b.x1;it.vx*=-.5}
+      if(it.y<b.y0){it.y=b.y0;it.vy*=-.4}
+      if(it.y>=b.y1){it.y=b.y1;floor=true;if(Math.abs(it.vy)>2.5)it.vy*=-.42;else it.vy=0;it.vx*=.85}
+      var ta=(floor&&!it.vy)?0:Math.max(-25,Math.min(25,it.vx*1.6));
+      it.a+=(ta-it.a)*.15;
+      var still=gravity?(floor&&!it.vy&&Math.abs(it.vx)<.25&&Math.abs(it.a)<.6):(Math.abs(it.vx)+Math.abs(it.vy)<.15);
+      if(still){it.vx=it.vy=0;if(gravity)it.a=0;it.m=0}else live=true;
+      ap(it);
+    }else if(it.m===3){
+      it.x*=.8;it.y*=.8;it.a*=.8;
+      if(Math.abs(it.x)+Math.abs(it.y)<.5){it.x=it.y=it.a=0;it.m=0;it.el.style.transform="";it.el.style.animationPlayState=""}
+      else{ap(it);live=true}
+    }
+  });
+  if(live)raf=requestAnimationFrame(loop);
+}
+function begin(p,e){
+  var it=p.it;act=it;it.m=1;it.ox=it.x;it.oy=it.y;it.sx=p.sx;it.sy=p.sy;it.lx=e.clientX;it.ly=e.clientY;it.vx=it.vy=0;
+  it.el.classList.add("held");it.el.style.zIndex=++z;document.body.classList.add("dragging");
+  if(it.el.classList.contains("cloud"))it.el.style.animationPlayState="paused";
+  moved=true;pend=null;ap(it);
+}
+document.addEventListener("pointerdown",function(e){
+  moved=false;
+  var el=e.target.closest&&e.target.closest(".drag");if(!el||e.button>0)return;
+  var it=el.__it;if(!it||it.m===3)return;
+  pend={it:it,sx:e.clientX,sy:e.clientY,id:e.pointerId,t:null};
+  if(e.pointerType==="touch"){var p=pend;p.t=setTimeout(function(){if(pend===p)begin(p,{clientX:p.sx,clientY:p.sy})},260)}
+});
+document.addEventListener("pointermove",function(e){
+  var h=hero.getBoundingClientRect();
+  if(h.bottom>0&&h.top<innerHeight){hero.style.setProperty("--px",((e.clientX-h.left)/h.width-.5)*2);hero.style.setProperty("--py",((e.clientY-h.top)/h.height-.5)*2)}
+  if(pend&&!act){
+    var d=Math.hypot(e.clientX-pend.sx,e.clientY-pend.sy);
+    if(e.pointerType==="touch"){if(d>8){clearTimeout(pend.t);pend=null}}
+    else if(d>4)begin(pend,e);
+  }
+  if(act){
+    var it=act,b=bnd(it);
+    it.vx=Math.max(-45,Math.min(45,e.clientX-it.lx));it.vy=Math.max(-45,Math.min(45,e.clientY-it.ly));
+    it.lx=e.clientX;it.ly=e.clientY;
+    it.x=Math.max(b.x0,Math.min(b.x1,it.ox+e.clientX-it.sx));
+    it.y=Math.max(b.y0,Math.min(b.y1,it.oy+e.clientY-it.sy));
+    it.a+=(Math.max(-20,Math.min(20,it.vx))-it.a)*.2;
+    ap(it);
+  }
+},{passive:true});
+function up(){
+  if(pend){clearTimeout(pend.t);pend=null}
+  if(!act)return;
+  var it=act;act=null;it.el.classList.remove("held");document.body.classList.remove("dragging");
+  if(reduce){var b=bnd(it);if(gravity)it.y=b.y1;it.m=0;it.a=0;ap(it);return}
+  it.m=2;ap(it);kick();
+}
+document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+document.addEventListener("touchmove",function(e){if(act)e.preventDefault()},{passive:false});
+document.addEventListener("click",function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+
+var g=document.getElementById("gbtn");
+g.onclick=function(){
+  gravity=!gravity;g.setAttribute("aria-pressed",gravity);g.textContent=gravity?"⬇ 중력 켜짐":"🎈 무중력";
+  if(gravity)items.forEach(function(it){if(it.m===0&&(it.x||it.y)){it.m=2}});
+  kick();
+};
+document.getElementById("rbtn").onclick=function(){
+  items.forEach(function(it){if(it.m!==1&&(it.x||it.y||it.m)){it.m=3;it.el.style.zIndex=""}});kick();
+};
 })();
 </script>
 </body>
